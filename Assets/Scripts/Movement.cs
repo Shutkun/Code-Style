@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GoPlaces : MonoBehaviour
+public class Movement : MonoBehaviour
 {
     [SerializeField] private float _speed;
 
@@ -35,7 +35,16 @@ public class GoPlaces : MonoBehaviour
 
         for (int i = 0; i < _allPlacesPoint.childCount; i++)
         {
-            _pointPlaces[i] = _allPlacesPoint.GetChild(i).GetComponent<Transform>();
+            Transform child = _allPlacesPoint.GetChild(i);
+
+            if (child != null)
+            {
+                _pointPlaces[i] = child;
+            }
+            else
+            {
+                Debug.Log($"Child index {i} - null");
+            }
         }
     }
 
